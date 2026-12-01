@@ -236,6 +236,18 @@ in
                 };
               };
             }
+            {
+              Seerr = {
+                href = "http://${ninhoIp}:${toString ports.seerr}";
+                description = "Media Requests";
+                icon = "jellyseerr";
+                widget = {
+                  type = "jellyseerr";
+                  url = "http://${ninhoIp}:${toString ports.seerr}";
+                  key = "MTc2NDYzMDg5OTM5ODc0ZTM1NGRiLTViYTQtNDYzNS05Njg1LTdlN2M4YTI3Mzg0MA==";
+                };
+              };
+            }
           ];
         }
         {

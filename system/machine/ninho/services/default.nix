@@ -21,6 +21,8 @@
 
     # New services
     ./bazarr.nix # Automatic subtitles for Sonarr/Radarr
+    ./seerr.nix # Media request frontend (Jellyseerr successor)
+    ./recyclarr.nix # TRaSH Guides quality profile sync for Sonarr/Radarr
     ./atuin.nix # Shell history sync server
     ./attic.nix # Nix binary cache server
     ./open-webui.nix # Multimodal chat UI for llama-swap

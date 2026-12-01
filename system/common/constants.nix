@@ -158,6 +158,7 @@ in
     pet-report-backend = 8116; # ...and its API, loopback only, behind that nginx
     bazarr = 8112;
     open-webui = 8113;
+    seerr = 5055;
     trek = 8120;
     wanderer = 8121; # Wanderer trail catalogue: web UI
     wanderer-db = 8122; # ...and its PocketBase admin, bound to 127.0.0.1 only
