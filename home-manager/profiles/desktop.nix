@@ -22,6 +22,18 @@ let
   steam-gamescope = pkgs.writeShellScriptBin "steam-gamescope" ''
     exec gamescope -W 3440 -H 1440 -r 60 -f -e -- ${pkgs.steam}/bin/steam "$@"
   '';
+
+  frame-control = pkgs.appimageTools.wrapType2 {
+    pname = "frame-control";
+    version = "0.4.62";
+    src = pkgs.fetchurl {
+      url = "https://github.com/saphid/frame-control/releases/download/v0.4.62/Frame-Control-linux-x86_64.AppImage";
+      hash = "sha256-/RV3XTQyXbD7t7QS4TWzjVLbZCx3kItkYeXH9ac4gio=";
+    };
+    extraPkgs = pkgs: [
+      pkgs.openssh
+    ];
+  };
 in
 {
   # Secret store for both desktop sessions (niri + Sway). Lives here rather
@@ -59,6 +71,7 @@ in
     steam # Gaming platform
     steam-gamescope # Steam wrapped in gamescope (fixes XWayland click offset on the 1.2 ultrawide)
     moonlight-qt # Game streaming platform
+    frame-control # Valve Steam Frame headset management
 
     # Desktop theming and appearance
     lxappearance # Theme configuration
@@ -83,6 +96,17 @@ in
   # Launcher entry (shows in the dms launcher) for the gamescope-wrapped Steam.
   # The plain "Steam" entry from pkgs.steam stays available for the scale-1.0
   # outputs where the XWayland offset does not occur.
+  xdg.desktopEntries.frame-control = {
+    name = "Frame Control";
+    comment = "Manage your Valve Steam Frame headset";
+    exec = "frame-control";
+    terminal = false;
+    categories = [
+      "Game"
+      "Utility"
+    ];
+  };
+
   xdg.desktopEntries.steam-gamescope = {
     name = "Steam (gamescope)";
     comment = "Steam inside gamescope; fixes the XWayland click offset on the fractionally-scaled ultrawide";
